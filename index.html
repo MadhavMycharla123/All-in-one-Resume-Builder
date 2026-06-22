@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeForge — Build your Resume, CV, Cover Letter & Portfolio</title>
+<meta name="description" content="Enter your details once and instantly get a Resume, CV, Cover Letter, and Portfolio website — built, previewed, and exportable, all in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Resume<span>Forge</span></div>
+  <div class="actions">
+    <span class="save-indicator" id="saveIndicator">All changes saved locally</span>
+    <button class="tbtn" id="loadBtn">Load Saved File</button>
+    <input type="file" id="loadInput" accept="application/json" style="display:none">
+    <button class="tbtn" id="saveJsonBtn">Save My Data</button>
+    <button class="tbtn" id="resetBtn">Reset</button>
+    <button class="tbtn primary" id="exportSiteBtn">Download Portfolio Site</button>
+  </div>
+</div>
+
+<div class="app">
+  <!-- ================= FORM PANE ================= -->
+  <div class="form-pane">
+    <div class="step-nav" id="stepNav">
+      <button data-step="0" class="active"><span class="num">1</span>Personal</button>
+      <button data-step="1"><span class="num">2</span>Experience</button>
+      <button data-step="2"><span class="num">3</span>Education</button>
+      <button data-step="3"><span class="num">4</span>Skills</button>
+      <button data-step="4"><span class="num">5</span>Projects</button>
+      <button data-step="5"><span class="num">6</span>Cover Letter</button>
+    </div>
+
+    <!-- STEP 0: Personal -->
+    <section class="form-section active" data-step="0">
+      <h2>Personal Details</h2>
+      <p class="hint">This powers your Resume header, CV header, and Portfolio hero section.</p>
+      <div class="field"><label>Full Name</label><input id="p_name" placeholder="e.g. Aanya Sharma"></div>
+      <div class="field"><label>Professional Title / Role</label><input id="p_title" placeholder="e.g. Full-Stack Developer"></div>
+      <div class="row2">
+        <div class="field"><label>Email</label><input id="p_email" type="email" placeholder="you@example.com"></div>
+        <div class="field"><label>Phone</label><input id="p_phone" placeholder="+91 00000 00000"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Location</label><input id="p_location" placeholder="City, Country"></div>
+        <div class="field"><label>Website (optional)</label><input id="p_website" placeholder="yourname.dev"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>LinkedIn</label><input id="p_linkedin" placeholder="linkedin.com/in/you"></div>
+        <div class="field"><label>GitHub (optional)</label><input id="p_github" placeholder="github.com/you"></div>
+      </div>
+      <div class="field"><label>Professional Summary</label>
+        <textarea id="p_summary" rows="4" placeholder="2-3 sentences: who you are, your experience, and your biggest strength."></textarea>
+      </div>
+      <div class="field"><label>About — Portfolio bio (longer, 2-3 paragraphs)</label>
+        <textarea id="p_bio" rows="6" placeholder="A more personal version for your portfolio's About section."></textarea>
+      </div>
+    </section>
+
+    <!-- STEP 1: Experience -->
+    <section class="form-section" data-step="1">
+      <h2>Work Experience</h2>
+      <p class="hint">Add each job, most recent first. Use the bullet points for measurable achievements.</p>
+      <div id="experienceList"></div>
+      <button class="add-btn" id="addExperience">+ Add Work Experience</button>
+    </section>
+
+    <!-- STEP 2: Education -->
+    <section class="form-section" data-step="2">
+      <h2>Education</h2>
+      <div id="educationList"></div>
+      <button class="add-btn" id="addEducation">+ Add Education</button>
+      <h2 style="margin-top:28px;">Certifications</h2>
+      <div id="certificationList"></div>
+      <button class="add-btn" id="addCertification">+ Add Certification</button>
+    </section>
+
+    <!-- STEP 3: Skills -->
+    <section class="form-section" data-step="3">
+      <h2>Skills</h2>
+      <p class="hint">Group your skills into categories. Separate items with commas.</p>
+      <div id="skillsList"></div>
+      <button class="add-btn" id="addSkillGroup">+ Add Skill Category</button>
+    </section>
+
+    <!-- STEP 4: Projects -->
+    <section class="form-section" data-step="4">
+      <h2>Projects</h2>
+      <p class="hint">These appear in your Portfolio's work section and on your Resume.</p>
+      <div id="projectList"></div>
+      <button class="add-btn" id="addProject">+ Add Project</button>
+    </section>
+
+    <!-- STEP 5: Cover Letter -->
+    <section class="form-section" data-step="5">
+      <h2>Cover Letter</h2>
+      <p class="hint">Fill in the target role — we'll draft a letter using your summary and most recent job. Edit freely afterward.</p>
+      <div class="row2">
+        <div class="field"><label>Target Company</label><input id="cl_company" placeholder="e.g. Nimbus Cloud Systems"></div>
+        <div class="field"><label>Target Job Title</label><input id="cl_jobtitle" placeholder="e.g. Full-Stack Developer"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Hiring Manager (optional)</label><input id="cl_manager" placeholder="Hiring Team"></div>
+        <div class="field"><label>Date</label><input id="cl_date" placeholder="e.g. June 22, 2026"></div>
+      </div>
+      <button class="add-btn" id="generateLetterBtn">↻ Generate / Regenerate Draft</button>
+      <div class="field" style="margin-top:14px;"><label>Letter Body (edit freely)</label>
+        <textarea id="cl_body" rows="12" placeholder="Click 'Generate Draft' above, or write your own."></textarea>
+      </div>
+    </section>
+
+    <div class="step-controls">
+      <button class="navbtn" id="prevStep" disabled>← Back</button>
+      <button class="navbtn primary" id="nextStep">Next →</button>
+    </div>
+  </div>
+
+  <!-- ================= PREVIEW PANE ================= -->
+  <div class="preview-pane">
+    <div class="preview-tabs" id="previewTabs">
+      <button data-view="resume" class="active">Resume</button>
+      <button data-view="cv">CV</button>
+      <button data-view="coverletter">Cover Letter</button>
+      <button data-view="portfolio">Portfolio</button>
+    </div>
+    <div class="preview-toolbar">
+      <button class="tbtn primary" id="printBtn" style="color:var(--ink); border-color:var(--ink);">🖨 Print / Save as PDF</button>
+    </div>
+    <div id="previewArea"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
