@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+@media screen{.topbar{background:linear-gradient(115deg,#112338,#183d48);color:#fff}.preview-pane{background-color:#eaf0f3;background-image:radial-gradient(#bac8d7 0.7px,transparent .8px);background-size:15px 15px}.form-pane input:focus,.form-pane textarea:focus{outline:3px solid #0e948b44;outline-offset:2px}.review-writing{background:#103e43;color:#f6fffc;padding:18px;border-radius:14px;margin:0 0 22px;font:14px/1.5 system-ui}.review-writing summary{cursor:pointer;font-weight:650}.review-writing progress{display:block;accent-color:#25dcb8;width:100%;height:9px;margin:12px 0}.review-writing button{border:1px solid #9ec8c8;background:transparent;color:#fff;font:inherit;border-radius:8px;margin:5px 5px 0 0;padding:8px 10px;cursor:pointer}.review-writing button:hover{background:#235960}.review-writing small{color:#cbefe8;display:block;margin-top:8px}}@media print{.review-writing{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -135,5 +138,11 @@
 </div>
 
 <script src="app.js"></script>
+<script>
+(()=>{const fields=['name','title','email','phone','summary'].map(k=>document.getElementById('p_'+k)),labels=['Name','Role','Valid email','Phone','Summary'];if(fields.some(f=>!f))return;
+const panel=document.createElement('details');panel.className='review-writing';panel.open=true;panel.innerHTML='<summary>Contact and summary check</summary><progress max="5" aria-label="Completed fields"></progress><div></div><small></small>';fields[0].closest('.form-section').prepend(panel);
+function review(){const missing=fields.map((f,i)=>!f.value.trim()||!f.validity.valid?i:-1).filter(i=>i>=0),count=5-missing.length,words=fields[4].value.trim().split(/\s+/).filter(Boolean).length;panel.querySelector('progress').value=count;panel.querySelector('summary').textContent='Profile check · '+count+' of 5';const row=panel.querySelector('div');row.replaceChildren(missing.length?'Review these fields: ':'All five fields are filled. Proofread before exporting.');for(const i of missing){let b=document.createElement('button');b.type='button';b.textContent=labels[i];b.onclick=()=>fields[i].focus();row.append(b)}panel.querySelector('small').textContent='Summary · '+words+' words'+(words>80?' · Consider a shorter introduction.':'')}
+document.addEventListener('input',review);document.addEventListener('change',()=>setTimeout(review,200));panel.addEventListener('toggle',review);document.querySelector('button[data-step="0"]').addEventListener('click',review);window.addEventListener('load',review);document.getElementById('resetBtn').addEventListener('click',()=>setTimeout(review));review()})();
+</script>
 </body>
 </html>
